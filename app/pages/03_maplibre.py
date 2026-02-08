@@ -44,6 +44,7 @@ def create_geojson_layer(
     # Merge with any additional properties
     return {**base_config, **kwargs}
 
+
 # タブを作成
 tabs = st.tabs(
     [
@@ -151,7 +152,7 @@ with tabs[1]:
                     "type": "Point",
                     "coordinates": [139.767 + i * 0.02, 35.681 + j * 0.02],
                 },
-                "properties": {"value": (i + 1) * (j + 1) * 10},
+                "properties": {"value": (i + 1) * (j + 1) * 50},
             }
             for i in range(-3, 4)
             for j in range(-3, 4)
@@ -175,7 +176,7 @@ with tabs[1]:
     st_maplibre(m2, height=500)
 
     st.info(
-        "💡 **表示内容**: 円の大きさと色が値を表しています。値が大きいほど円が大きく、色が赤くなります。マウスホバーでツールチップを表示します。"
+        "💡 **表示内容**: 円の大きさが値を表しています。値が大きいほど円が大きく表示されます。マウスホバーでツールチップを表示します。"
     )
 
 # タブ3: Heatmap
@@ -454,7 +455,7 @@ with tabs[5]:
             data,
             extruded=True,
             wireframe=False,
-            getElevation="@@=properties.height * 1",
+            getElevation="@@=properties.height",
             getFillColor=[200, 100, 50, 200],
             getLineColor=[255, 255, 255],
             getLineWidth=1,
