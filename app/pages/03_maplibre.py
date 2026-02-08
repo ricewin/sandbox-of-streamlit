@@ -15,6 +15,35 @@ MapLibreで利用できる様々な表現方法のサンプル集です。
 """
 )
 
+
+# Shared helper function to create GeoJsonLayer configurations
+def create_geojson_layer(
+    layer_id: str,
+    data: dict,
+    **kwargs,
+) -> dict:
+    """
+    Create a GeoJsonLayer configuration with common defaults.
+
+    Args:
+        layer_id: Unique identifier for the layer
+        data: GeoJSON data
+        **kwargs: Additional layer properties to override defaults
+
+    Returns:
+        Layer configuration dictionary
+    """
+    base_config = {
+        "@@type": "GeoJsonLayer",
+        "id": layer_id,
+        "data": data,
+        "pickable": True,
+        "stroked": True,
+        "filled": True,
+    }
+    # Merge with any additional properties
+    return {**base_config, **kwargs}
+
 # タブを作成
 tabs = st.tabs(
     [
@@ -78,18 +107,14 @@ with tabs[0]:
     }
 
     def create_marker_layer(data: dict) -> dict:
-        return {
-            "@@type": "GeoJsonLayer",
-            "id": "MarkerLayer",
-            "data": data,
-            "pickable": True,
-            "stroked": True,
-            "filled": True,
-            "lineWidthMinPixels": 2,
-            "getRadius": 200,
-            "getFillColor": [56, 135, 190, 200],
-            "getLineColor": [255, 255, 255],
-        }
+        return create_geojson_layer(
+            "MarkerLayer",
+            data,
+            lineWidthMinPixels=2,
+            getRadius=200,
+            getFillColor=[56, 135, 190, 200],
+            getLineColor=[255, 255, 255],
+        )
 
     m1.add_deck_layers(
         [create_marker_layer(marker_data)],
@@ -134,18 +159,14 @@ with tabs[1]:
     }
 
     def create_circle_layer(data: dict) -> dict:
-        return {
-            "@@type": "GeoJsonLayer",
-            "id": "CircleLayer",
-            "data": data,
-            "pickable": True,
-            "stroked": True,
-            "filled": True,
-            "lineWidthMinPixels": 2,
-            "getRadius": "@@=properties.value",
-            "getFillColor": [255, 0, 0, 100],
-            "getLineColor": [255, 255, 255],
-        }
+        return create_geojson_layer(
+            "CircleLayer",
+            data,
+            lineWidthMinPixels=2,
+            getRadius="@@=properties.value",
+            getFillColor=[255, 0, 0, 100],
+            getLineColor=[255, 255, 255],
+        )
 
     m2.add_deck_layers(
         [create_circle_layer(circle_data)],
@@ -337,18 +358,14 @@ with tabs[4]:
     }
 
     def create_fill_layer(data: dict) -> dict:
-        return {
-            "@@type": "GeoJsonLayer",
-            "id": "FillLayer",
-            "data": data,
-            "pickable": True,
-            "stroked": True,
-            "filled": True,
-            "wireframe": False,
-            "getFillColor": [76, 175, 80, 200],
-            "getLineColor": [0, 0, 0],
-            "getLineWidth": 2,
-        }
+        return create_geojson_layer(
+            "FillLayer",
+            data,
+            wireframe=False,
+            getFillColor=[76, 175, 80, 200],
+            getLineColor=[0, 0, 0],
+            getLineWidth=2,
+        )
 
     m5.add_deck_layers(
         [create_fill_layer(polygon_data)],
@@ -432,20 +449,16 @@ with tabs[5]:
     }
 
     def create_extrusion_layer(data: dict) -> dict:
-        return {
-            "@@type": "GeoJsonLayer",
-            "id": "ExtrusionLayer",
-            "data": data,
-            "pickable": True,
-            "stroked": True,
-            "filled": True,
-            "extruded": True,
-            "wireframe": False,
-            "getElevation": "@@=properties.height * 1",
-            "getFillColor": [200, 100, 50, 200],
-            "getLineColor": [255, 255, 255],
-            "getLineWidth": 1,
-        }
+        return create_geojson_layer(
+            "ExtrusionLayer",
+            data,
+            extruded=True,
+            wireframe=False,
+            getElevation="@@=properties.height * 1",
+            getFillColor=[200, 100, 50, 200],
+            getLineColor=[255, 255, 255],
+            getLineWidth=1,
+        )
 
     m6.add_deck_layers(
         [create_extrusion_layer(building_data)],
@@ -510,6 +523,16 @@ with tabs[6]:
                     }
                 ],
             }
+
+            def create_style_marker_layer(data: dict) -> dict:
+                return create_geojson_layer(
+                    "StyleMarkerLayer",
+                    data,
+                    lineWidthMinPixels=2,
+                    getRadius=200,
+                    getFillColor=[56, 135, 190, 200],
+                    getLineColor=[255, 255, 255],
+                )
 
             m_style.add_deck_layers(
                 [create_style_marker_layer(style_marker_data)],
