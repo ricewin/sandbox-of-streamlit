@@ -441,7 +441,7 @@ with tabs[5]:
             "filled": True,
             "extruded": True,
             "wireframe": False,
-            "getElevation": "@@=properties.height * 10",
+            "getElevation": "@@=properties.height * 1",
             "getFillColor": [200, 100, 50, 200],
             "getLineColor": [255, 255, 255],
             "getLineWidth": 1,
