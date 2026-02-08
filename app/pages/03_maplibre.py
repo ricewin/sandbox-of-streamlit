@@ -529,7 +529,8 @@ st.markdown(
 - **Fill Extrusion**: 3D表現でビルや高さ情報を表現
 - **Style**: 用途に応じてベースマップを選択可能
 
-各レイヤーの`paint`プロパティで、色・サイズ・透明度などを細かく制御できます。  
+MapLibre のレイヤーは `paint` プロパティで色・サイズ・透明度などを細かく制御できます。  
+このページで利用している deck.gl レイヤー（Marker/Circle/Fill/Extrusion など）は `getFillColor` や `getElevation` などのプロパティでスタイルを制御します。  
 各タブの地図下に表示される情報で、データの内容を確認できます。
 """
 )
