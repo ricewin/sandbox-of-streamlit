@@ -483,6 +483,16 @@ with tabs[6]:
         (Carto.VOYAGER, "Voyager（標準）"),
     ]
 
+    def create_style_marker_layer(data: dict) -> dict:
+        return create_geojson_layer(
+            "StyleMarkerLayer",
+            data,
+            lineWidthMinPixels=2,
+            getRadius=200,
+            getFillColor=[56, 135, 190, 200],
+            getLineColor=[255, 255, 255],
+        )
+
     for idx, (style, name) in enumerate(styles):
         with col1 if idx % 2 == 0 else col2:
             st.write(f"**{name}**")
@@ -509,16 +519,6 @@ with tabs[6]:
                     }
                 ],
             }
-
-            def create_style_marker_layer(data: dict) -> dict:
-                return create_geojson_layer(
-                    "StyleMarkerLayer",
-                    data,
-                    lineWidthMinPixels=2,
-                    getRadius=200,
-                    getFillColor=[56, 135, 190, 200],
-                    getLineColor=[255, 255, 255],
-                )
 
             m_style.add_deck_layers(
                 [create_style_marker_layer(style_marker_data)],
