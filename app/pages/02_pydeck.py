@@ -164,7 +164,18 @@ def step3():
     st.info("Continue making...")
     obj = ss.event
 
-    st.write(obj["geojson"][0]["properties"])
+    geojson = obj.get("geojson") if isinstance(obj, dict) else None
+    if not isinstance(geojson, list) or not geojson:
+        st.warning("Select a region before continuing.")
+        return
+
+    selected = geojson[0]
+    properties = selected.get("properties") if isinstance(selected, dict) else None
+    if not isinstance(properties, dict):
+        st.warning("Select a region before continuing.")
+        return
+
+    st.write(properties)
 
     # bbox = get_geojson_bbox(obj.geojson[0])
     # print("BBOX:", bbox)
