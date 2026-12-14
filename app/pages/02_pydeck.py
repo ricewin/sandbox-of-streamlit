@@ -121,8 +121,8 @@ def choose_map(r):
 
     with st.expander("*Detailed information on the selected region.*"):
         if obj := event.selection.objects:  # type: ignore
-            st.caption(obj.geojson[0]["properties"]["N03_001"])
-            st.caption(obj.geojson[0]["properties"]["N03_007"])
+            st.caption(obj["geojson"][0]["properties"]["N03_001"])
+            st.caption(obj["geojson"][0]["properties"]["N03_007"])
             st.write(obj)
 
             ss.indices = event.selection.indices["geojson"][0]  # type: ignore
@@ -148,8 +148,8 @@ def step2():
         step.buttons(ss.now, True)
         st.rerun()
 
-    pref = obj.geojson[0]["properties"]["N03_001"]
-    code = obj.geojson[0]["properties"]["N03_007"][:2]
+    pref = obj["geojson"][0]["properties"]["N03_001"]
+    code = obj["geojson"][0]["properties"]["N03_007"][:2]
     st.caption(f"{pref}")
 
     DATA = fetch_data(
@@ -164,7 +164,7 @@ def step3():
     st.info("Continue making...")
     obj = ss.event
 
-    st.write(obj.geojson[0]["properties"])
+    st.write(obj["geojson"][0]["properties"])
 
     # bbox = get_geojson_bbox(obj.geojson[0])
     # print("BBOX:", bbox)
